@@ -1,0 +1,4 @@
+tlimer.sqlite3*
+backups/
+__pycache__/
+tlimer-windows-*.zip

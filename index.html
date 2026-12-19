@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tlimer</title>
+  <link rel="icon" href="/lime-clock.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z" fill="currentColor"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
+    <symbol id="icon-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0 4-4a8 8 0 1 1-3 9"/></symbol>
+    <symbol id="icon-time-add" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-9 9m1-13v5l2 1m4 3v6m-3-3h6"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="icon-previous" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/><circle cx="12" cy="15.5" r="1.25" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-folder-add" viewBox="0 0 24 24"><path d="M3 19V6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm9-9v7m-3.5-3.5h7"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m13.5 6.5 4 4M4 20l4.5-1L20 7.5 16.5 4 5 15.5z"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13m-8 4v5m4-5v5"/></symbol>
+    <symbol id="icon-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8m-7 2v6m-2.5-2.5 2.5 2.5 2.5-2.5"/></symbol>
+    <symbol id="icon-restore" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8m-7 2v6m-2.5-3.5 2.5-2.5 2.5 2.5"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="#tracker"><img class="brand-mark" src="/lime-clock.svg" width="29" height="29" alt="">tlimer</a>
+      <nav aria-label="Main">
+        <a href="#tracker" aria-current="page">Tracker</a>
+        <a href="#planner">Planner</a>
+        <a href="#day">Daily summary</a>
+        <a href="#week">Weekly summary</a>
+        <a href="#projects">Projects</a>
+      </nav>
+      <label class="theme-picker">Theme
+        <select id="theme" disabled>
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <p id="status" class="notice" role="status" hidden></p>
+
+    <section id="tracker" aria-labelledby="tracker-title">
+      <div class="page-heading">
+        <p id="today-date" class="date-label"></p>
+        <h1 id="tracker-title">Time tracker</h1>
+      </div>
+      <form id="timer-form" class="timer-card">
+        <div class="timer-top">
+          <div>
+            <p id="timer-state" class="timer-state">Ready to track</p>
+            <div id="elapsed" class="elapsed" role="timer" aria-label="Elapsed time">00:00:00</div>
+          </div>
+          <div class="timer-actions">
+            <button id="timer-reset" class="timer-secondary" type="button" aria-label="Reset timer" title="Reset timer" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-reset"/></svg>
+            </button>
+            <button id="timer-alternate" class="timer-secondary" type="button" aria-label="Pause timer" title="Pause timer" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-pause"/></svg>
+            </button>
+            <button id="timer-button" type="submit" class="primary" aria-label="Start timer" title="Start timer" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="fields">
+          <label>What are you working on?<input name="description" maxlength="160" placeholder="Add a description"></label>
+          <label>Project<select name="project_id"><option value="">No project</option></select></label>
+        </div>
+      </form>
+      <div class="section-heading">
+        <div class="heading-with-total"><h2>Today</h2><span class="total"><span id="today-total">00:00:00</span> worked</span></div>
+        <button id="add-entry" class="secondary" type="button" aria-label="Add time" title="Add time" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#icon-time-add"/></svg>
+        </button>
+      </div>
+      <div id="today-breakdown-card" class="summary-card tracker-breakdown" hidden>
+        <h3>Daily breakdown</h3>
+        <ul id="today-breakdown" class="breakdown" aria-label="Today's time by project"></ul>
+      </div>
+      <ul id="today-entries" class="entry-list"></ul>
+      <p id="today-empty" class="empty">Your time entries for today will appear here.</p>
+    </section>
+
+    <section id="planner" aria-labelledby="planner-title" hidden>
+      <div class="page-heading"><h1 id="planner-title">Planner</h1></div>
+      <div class="planner-toolbar">
+        <div class="report-picker">
+          <input id="planner-date" type="date" aria-label="Planner date" min="0001-01-01" max="9999-12-31" required>
+          <button id="planner-today" type="button" class="quiet" aria-label="Go to today" title="Go to today">
+            <svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+          </button>
+        </div>
+        <div class="planner-save">
+          <p id="planner-status" role="status"></p>
+          <button id="planner-retry" type="button" class="secondary" aria-label="Retry" title="Retry" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#icon-reset"/></svg>
+          </button>
+        </div>
+      </div>
+      <textarea id="planner-note" aria-label="Daily plan" maxlength="32768" placeholder="Write your to-do list or notes for the day…" disabled></textarea>
+    </section>
+
+    <section id="day" aria-labelledby="day-title" hidden>
+      <div class="page-heading heading-row">
+        <h1 id="day-title">Daily summary</h1>
+        <button id="export-day" type="button" class="secondary" aria-label="Export daily CSV" title="Export daily CSV" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
+        </button>
+      </div>
+      <div class="report-picker">
+        <button id="previous-day" type="button" class="secondary" aria-label="Previous day" title="Previous day">
+          <svg class="icon" aria-hidden="true"><use href="#icon-previous"/></svg>
+        </button>
+        <input id="report-date" type="date" aria-label="Summary date" required>
+        <button id="next-day" type="button" class="secondary" aria-label="Next day" title="Next day">
+          <svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg>
+        </button>
+        <button id="current-day" type="button" class="quiet" aria-label="Go to today" title="Go to today">
+          <svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+        </button>
+      </div>
+      <div class="summary-card">
+        <div><p>Total worked</p><div id="day-total" class="summary-total">00:00:00</div></div>
+        <ul id="day-breakdown" class="breakdown" aria-label="Daily time by project"></ul>
+      </div>
+      <div class="section-heading"><h2>Entries</h2></div>
+      <ul id="day-entries" class="entry-list"></ul>
+      <p id="day-empty" class="empty">No completed entries for this day.</p>
+    </section>
+
+    <section id="week" aria-labelledby="week-title" hidden>
+      <div class="page-heading heading-row">
+        <h1 id="week-title">Weekly summary</h1>
+        <button id="export" type="button" class="secondary" aria-label="Export CSV" title="Export CSV" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
+        </button>
+      </div>
+      <div class="report-picker">
+        <button id="previous-week" type="button" class="secondary" aria-label="Previous week" title="Previous week">
+          <svg class="icon" aria-hidden="true"><use href="#icon-previous"/></svg>
+        </button>
+        <span id="week-range" aria-live="polite"></span>
+        <button id="next-week" type="button" class="secondary" aria-label="Next week" title="Next week">
+          <svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg>
+        </button>
+        <button id="this-week" type="button" class="quiet" aria-label="This week" title="This week">
+          <svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+        </button>
+      </div>
+      <div class="summary-card">
+        <div><p>Total worked</p><div id="week-total" class="summary-total">00:00:00</div></div>
+        <ul id="project-breakdown" class="breakdown"></ul>
+      </div>
+      <div class="section-heading"><h2>Entries</h2></div>
+      <ul id="week-entries" class="entry-list"></ul>
+      <p id="week-empty" class="empty">No completed entries for this week.</p>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title" hidden>
+      <div class="page-heading heading-row">
+        <h1 id="projects-title">Projects</h1>
+        <button id="add-project" type="button" class="primary" aria-label="New project" title="New project" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#icon-folder-add"/></svg>
+        </button>
+      </div>
+      <ul id="active-projects" class="entry-list"></ul>
+      <p id="projects-empty" class="empty">Create a project to group related time entries.</p>
+      <section id="archived-projects" aria-labelledby="archived-title" hidden>
+        <div class="section-heading"><h2 id="archived-title">Archived</h2></div>
+        <ul class="entry-list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="entry-dialog" aria-labelledby="entry-title">
+    <form id="entry-form">
+      <h2 id="entry-title">Add time</h2>
+      <label>Description<input name="description" maxlength="160" autofocus></label>
+      <label>Project<select name="project_id"></select></label>
+      <div class="date-fields">
+        <label>Start<input name="started_at" type="datetime-local" step="1" required></label>
+        <label>End<input name="ended_at" type="datetime-local" step="1" required></label>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="danger" id="delete-entry" type="button" aria-label="Delete" title="Delete entry">
+          <svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg>
+        </button>
+        <button class="secondary" type="button" data-close aria-label="Cancel" title="Cancel">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+        <button class="primary" type="submit" aria-label="Save entry" title="Save entry">
+          <svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="project-dialog" aria-labelledby="project-title">
+    <form id="project-form">
+      <h2 id="project-title">New project</h2>
+      <label>Project name<input name="name" maxlength="80" required autofocus></label>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="secondary" type="button" data-close aria-label="Cancel" title="Cancel">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+        <button class="primary" type="submit" aria-label="Save project" title="Save project">
+          <svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+        </button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
