@@ -1,4 +1,4 @@
-# tlimer
+# <img src="./lime-clock.svg" width="32" height="32" alt=""> tlimer
 
 tlimer is a personal time tracker with a start, pause, and resume timer, editable time entries, projects, and weekly CSV reports.
 
